@@ -1,0 +1,38 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/api/compat",
+      "destination": "/api/handler"
+    },
+    {
+      "source": "/api/:side/:kind/:id",
+      "destination": "/api/handler?routeSide=:side&routeKind=:kind&routeId=:id"
+    },
+    {
+      "source": "/api/:side/:kind",
+      "destination": "/api/handler?routeSide=:side&routeKind=:kind"
+    },
+    {
+      "source": "/nha-trai",
+      "destination": "/nha-trai/index.html"
+    },
+    {
+      "source": "/nha-gai",
+      "destination": "/nha-gai/index.html"
+    },
+    {
+      "source": "/:side(nha-trai|nha-gai)/quan-ly/:kind(loi-chuc|loi-moi)",
+      "destination": "/admin.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/nha-trai",
+      "permanent": false
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Wedding two sides
+Node 18+; `npm run dev` (port 3000). Local data in data/ (ignored). Start with empty data.
+Routes: /nha-trai and /nha-gai; append /quan-ly/loi-chuc or /quan-ly/loi-moi for admin.
+WARNING: admin APIs intentionally public; anyone can read RSVP and delete records. Do not use for sensitive guest data.
+Vercel: import repository, Framework Other, build npm run build, output public (vercel.json). Connect Upstash Redis and set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN (or KV_REST_API_URL and KV_REST_API_TOKEN). VERCEL environment switches storage to Redis; no local fallback. Redeploy after setting variables.
+Original saved HTML and JS bundles restored, with local asset paths, QR and API adapter. This is a browser snapshot, not original Next.js source; `public/bridge.js` supplies the passport opening gate, reveal animations, falling hearts, countdown, local music controls, auto-scroll, public side-specific guestbook postcards, guestbook/RSVP forms, and gift QR dialog when the captured Next.js hydration cannot resume. The invitation fonts and both music tracks are stored locally. No migration. QR for both accounts is public/qr.webp; account labels remain original.

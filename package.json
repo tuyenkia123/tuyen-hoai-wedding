@@ -1,0 +1,14 @@
+{
+  "name": "wedding-two-sides",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test",
+    "build": "node -e \"console.log('Static assets ready')\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

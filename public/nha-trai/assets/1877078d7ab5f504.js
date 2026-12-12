@@ -1,0 +1,36 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,730726,e=>{"use strict";let t={vi:"vi-VN",en:"en-US",ja:"ja-JP",ko:"ko-KR",zh:"zh-CN"};function a(e){if(e instanceof Date)return Number.isNaN(e.getTime())?null:e;let t=e?.match(/^(\d{4})-(\d{2})-(\d{2})/);if(!t)return null;let a=new Date(Number(t[1]),Number(t[2])-1,Number(t[3]),12);return Number.isNaN(a.getTime())?null:a}function r(e,a,o="long"){return!Number.isInteger(e)||e<1||e>12?"":"ja"===a||"zh"===a?`${e}月`:"ko"===a?`${e}월`:new Intl.DateTimeFormat(t[a],{month:o}).format(new Date(2e3,e-1,1,12))}function o(e,r,n="long"){let s=a(e);return s?new Intl.DateTimeFormat(t[r],{weekday:n}).format(s):""}function n(e,a,r="short"){return new Intl.DateTimeFormat(t[a],{weekday:r}).format(new Date(2023,0,1+e,12))}function s(e,r){let o=a(e);return o?new Intl.DateTimeFormat(t[r],{weekday:"ja"===r?"short":"long",year:"numeric",month:"long",day:"numeric"}).format(o):""}function l(e,r){let o=a(e);return o?new Intl.DateTimeFormat(t[r],{year:"numeric",month:"long",day:"numeric"}).format(o):""}let i={vi:["CN","T2","T3","T4","T5","T6","T7"],en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ja:["日","月","火","水","木","金","土"],ko:["일","월","화","수","목","금","토"],zh:["日","一","二","三","四","五","六"]};function p(e,t="monday"){let a=i[e];return"sunday"===t?[...a]:[...a.slice(1),a[0]]}e.s(["DATE_LOCALES",0,t,"calendarWeekdays",()=>p,"formatDate",()=>l,"longDate",()=>s,"monthName",()=>r,"weekdayName",()=>o,"weekdayNameByIndex",()=>n])},826260,e=>{"use strict";var t=e.i(704967),a=e.i(730726);let r={navy:"#1d3252",navyDeep:"#14243d",navyDark:"#101725",paper:"#f5eee0",paperLight:"#fdfaf2",paperAlt:"#efe6d2",paperWarm:"#ece1c8",ink:"#3d3728",muted:"#6f6753",faint:"#8a8270",gold:"#b28a44",goldLight:"#c8a961",goldBright:"#caa45d",red:"#b23f38",redDeep:"#8a5147",border:"#d3c5a4",borderAlt:"#e6dcc4"},o={backgroundColor:r.paper,backgroundImage:`url('${(0,t.publicAsset)("/images/paper-bg.jpg")}')`,backgroundPosition:"top center",backgroundRepeat:"repeat-y",backgroundSize:"100% auto"},n={compass:(0,t.publicAsset)("/images/passport/compass.png"),paperStamps:(0,t.publicAsset)("/images/passport/paper-stamps.jpg"),passportApproved:(0,t.publicAsset)("/images/passport/passport-approved.png"),planeStamps:(0,t.publicAsset)("/images/passport/plane-stamps.png"),planeStampsColor:(0,t.publicAsset)("/images/passport/plane-stamps-color.png"),postcardMap:(0,t.publicAsset)("/images/passport/postcard-map.jpg")},s=`
+@keyframes pp-hint-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes pp-plane-drift {
+  0% { transform: translate3d(-18px, 8px, 0) rotate(-7deg); opacity: .55; }
+  50% { transform: translate3d(10px, -4px, 0) rotate(4deg); opacity: .9; }
+  100% { transform: translate3d(-18px, 8px, 0) rotate(-7deg); opacity: .55; }
+}
+@keyframes pp-soft-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes pp-photo-rise {
+  0%, 100% { transform: translateY(0) rotate(-1.6deg); }
+  50% { transform: translateY(-8px) rotate(-0.5deg); }
+}
+@keyframes pp-passport-float {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(-5.5deg) translateY(-6px); }
+}
+@keyframes pp-heart-rise {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  22% { opacity: 0.6; }
+  100% { transform: translateY(-48px) scale(1.05); opacity: 0; }
+}
+@keyframes pp-case-float {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50% { transform: translateY(-7px) rotate(0.5deg); }
+}
+@keyframes pp-tag-swing {
+  0%, 100% { transform: rotate(10deg); }
+  50% { transform: rotate(-7deg); }
+}
+`,l=["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];function i(e){let t=e?.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!t)return null;let[,a,r,o]=t,n=new Date(Number(a),Number(r)-1,Number(o));return n.getFullYear()!==Number(a)||n.getMonth()!==Number(r)-1||n.getDate()!==Number(o)?null:n}function p(e,t="Ngày hạnh phúc"){let a=i(e);return a?[String(a.getDate()).padStart(2,"0"),String(a.getMonth()+1).padStart(2,"0"),String(a.getFullYear())].join(" · "):t}function m(e,t="--.--.----"){let a=i(e);return a?[String(a.getDate()).padStart(2,"0"),String(a.getMonth()+1).padStart(2,"0"),String(a.getFullYear())].join("."):t}function d(e,t="Ngày đang cập nhật",r="vi"){let o=i(e);return o?`${"vi"===r?l[o.getDay()]:(0,a.weekdayName)(o,r)}, ${m(e)}`:t}function c(e,t="--:--"){let a=e?.trim();if(!a)return t;let r=a.match(/^(\d{1,2}):(\d{2})/);return r?`${r[1].padStart(2,"0")}:${r[2]}`:a}function u(e,t="2026"){let a=i(e);return a?String(a.getFullYear()):t}function g(e,t="MD"){let a=(e||"").trim().split(/\s+/).filter(Boolean);return 0===a.length?t:(1===a.length?a[0].slice(0,2):`${a[0][0]}${a[a.length-1][0]}`).toUpperCase()}function f(e,t="Đang cập nhật"){let a=(e||"").trim().split(/\s+/).filter(Boolean);return 0===a.length?t:a.length<=2?a.join(" "):a.slice(-2).join(" ")}e.s(["PASSPORT_ASSETS",0,n,"PP",0,r,"PP_KEYFRAMES",0,s,"compactName",()=>f,"formatDateDot",()=>m,"formatDateLong",()=>d,"formatPassportDate",()=>p,"formatTime",()=>c,"formatYear",()=>u,"initials",()=>g,"passportPaperBackgroundStyle",0,o])},244361,e=>{"use strict";var t=e.i(946075),a=e.i(826260);function r(){return(0,t.jsxs)("div",{className:"relative h-full w-full overflow-hidden",style:{background:"linear-gradient(90deg, #1d3252 0 32%, #f5eee0 32% 100%)"},children:[(0,t.jsx)("div",{className:"absolute inset-y-0 left-0 w-[33%] p-[5%]",children:(0,t.jsx)("div",{className:"h-full rounded-md p-[7%]",style:{background:"linear-gradient(160deg,#24395d,#14243d 62%,#101725)",boxShadow:"0 18px 35px rgba(0,0,0,.25)"},children:(0,t.jsxs)("div",{className:"flex h-full flex-col items-center justify-center rounded border text-center",style:{borderColor:a.PP.goldLight},children:[(0,t.jsx)("img",{src:a.PASSPORT_ASSETS.compass,alt:"",className:"mb-2 h-[38%] w-auto opacity-90"}),(0,t.jsx)("div",{className:"font-jetbrains text-[8px] uppercase tracking-[0.26em]",style:{color:a.PP.goldLight},children:"Passport"})]})})}),(0,t.jsxs)("div",{className:"absolute inset-y-0 left-[34%] right-0",children:[(0,t.jsx)("img",{src:a.PASSPORT_ASSETS.postcardMap,alt:"",className:"absolute inset-0 h-full w-full object-cover opacity-70"}),(0,t.jsx)("div",{className:"absolute inset-0",style:{background:"rgba(245,238,224,.58)"}}),(0,t.jsx)("div",{className:"absolute left-[8%] top-[16%] font-cormorant text-[22px] font-semibold leading-none",style:{color:a.PP.navy},children:"Một Đời"}),(0,t.jsx)("div",{className:"absolute left-[8%] top-[46%] h-[28%] w-[31%] rotate-[-4deg] border bg-[#fffdf6]",style:{borderColor:a.PP.borderAlt}}),(0,t.jsx)("img",{src:a.PASSPORT_ASSETS.planeStampsColor,alt:"",className:"absolute right-[8%] top-[19%] h-[55%] w-auto rotate-[8deg]"}),(0,t.jsx)("div",{className:"absolute bottom-[13%] left-[8%] right-[8%] h-px border-t border-dashed",style:{borderColor:a.PP.gold}}),(0,t.jsx)("div",{className:"absolute bottom-[4%] left-[8%] font-jetbrains text-[7px] uppercase tracking-[0.18em]",style:{color:a.PP.red},children:"Boarding pass · forever"})]})]})}e.s(["default",()=>r])}]);
