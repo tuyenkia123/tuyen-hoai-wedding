@@ -41,6 +41,10 @@
       html { scroll-behavior: auto !important; }
     }
 
+    /* Chỉnh số % thứ hai để dịch vùng ảnh lên/xuống trong khung album. */
+    img[src="/media/wedding/gallery-2.jpg"] { object-position: 50% 50% !important; }
+    img[src="/media/wedding/gallery-5.jpg"] { object-position: 50% 30% !important; }
+
     #snapshot-passport-gate {
       position: fixed;
       inset: 0;
@@ -923,12 +927,12 @@
         content: `
           <div class="snapshot-qr-grid">
             <div class="snapshot-qr-card">
-              <img src="/qr.webp" alt="Mã QR mừng cưới chú rể Văn Tuyển">
+              <img src="/media/wedding/groom-qr.png" alt="Mã QR mừng cưới chú rể Văn Tuyển">
               <div class="snapshot-qr-role">Chú rể</div>
               <div class="snapshot-qr-name">Văn Tuyển</div>
             </div>
             <div class="snapshot-qr-card">
-              <img src="/qr.webp" alt="Mã QR mừng cưới cô dâu Hoàng Hoài">
+              <img src="/media/wedding/bride-qr.png" alt="Mã QR mừng cưới cô dâu Hoàng Hoài">
               <div class="snapshot-qr-role">Cô dâu</div>
               <div class="snapshot-qr-name">Hoàng Hoài</div>
             </div>
