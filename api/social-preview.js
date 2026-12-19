@@ -52,7 +52,10 @@ module.exports = function socialPreview(req, res) {
 
   res.statusCode = 200;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
+  // Meta's Messenger crawlers often send a Range header. Do not let Vercel's
+  // edge cache turn this tiny HTML response into 206 Partial Content.
+  res.setHeader('Cache-Control', 'private, no-store, max-age=0');
+  res.setHeader('Accept-Ranges', 'none');
   res.setHeader('X-Robots-Tag', 'all');
   res.setHeader('Content-Length', Buffer.byteLength(html));
   res.end(html);
