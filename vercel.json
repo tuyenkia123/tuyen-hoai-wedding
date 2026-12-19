@@ -67,11 +67,11 @@
     },
     {
       "source": "/nha-trai",
-      "destination": "/nha-trai/index.html"
+      "destination": "/_pages/nha-trai.html"
     },
     {
       "source": "/nha-gai",
-      "destination": "/nha-gai/index.html"
+      "destination": "/_pages/nha-gai.html"
     },
     {
       "source": "/:side(nha-trai|nha-gai)/quan-ly/:kind(loi-chuc|loi-moi)",
