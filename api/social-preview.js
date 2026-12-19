@@ -1,4 +1,4 @@
-const previewImage = 'https://assets.motdoi.com.vn/images/279c8b7b-d080-44c1-a8d8-8feee4cbb2c0.jpg';
+const previewImage = 'https://assets.motdoi.com.vn/images/4fac8ee9-94d5-40ac-933f-4f5ab6c3ff0e.jpg';
 
 const pageBySide = {
   'nha-trai': {
@@ -39,8 +39,8 @@ module.exports = function socialPreview(req, res) {
   <meta property="og:image:url" content="${previewImage}">
   <meta property="og:image:secure_url" content="${previewImage}">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="2560">
-  <meta property="og:image:height" content="1728">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${alt}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${title}">
