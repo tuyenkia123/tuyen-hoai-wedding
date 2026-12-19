@@ -28,6 +28,28 @@
   ],
   "rewrites": [
     {
+      "source": "/nha-trai",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|meta-externalagent|meta-externalfetcher).*"
+        }
+      ],
+      "destination": "/api/social-preview?side=nha-trai"
+    },
+    {
+      "source": "/nha-gai",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|meta-externalagent|meta-externalfetcher).*"
+        }
+      ],
+      "destination": "/api/social-preview?side=nha-gai"
+    },
+    {
       "source": "/api/compat",
       "destination": "/api/handler"
     },
