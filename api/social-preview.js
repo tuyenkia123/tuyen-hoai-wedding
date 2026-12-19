@@ -1,4 +1,4 @@
-const previewImage = 'https://www.tuyen-hoai-airlines.online/media/wedding/share-preview-garden-v2.jpg';
+const previewImage = 'https://raw.githubusercontent.com/tuyenkia123/tuyen-hoai-wedding/main/public/media/wedding/share-preview-garden-v2.jpg';
 
 const pageBySide = {
   'nha-trai': {
