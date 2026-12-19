@@ -33,7 +33,9 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(facebookexternalhit|Facebot|meta-externalagent|meta-externalfetcher).*"
+          "value": {
+            "re": ".*(facebookexternalhit|Facebot|meta-externalagent|meta-externalfetcher).*"
+          }
         }
       ],
       "destination": "/api/social-preview?side=nha-trai"
@@ -44,7 +46,9 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(facebookexternalhit|Facebot|meta-externalagent|meta-externalfetcher).*"
+          "value": {
+            "re": ".*(facebookexternalhit|Facebot|meta-externalagent|meta-externalfetcher).*"
+          }
         }
       ],
       "destination": "/api/social-preview?side=nha-gai"
