@@ -1,4 +1,4 @@
-const previewImage = 'https://assets.motdoi.com.vn/images/4fac8ee9-94d5-40ac-933f-4f5ab6c3ff0e.jpg';
+const previewImage = 'https://assets.motdoi.com.vn/images/56d5c10d-3cdb-481b-be6f-04429d46beff.jpg';
 
 const pageBySide = {
   'nha-trai': {
