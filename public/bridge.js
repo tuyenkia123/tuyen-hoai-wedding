@@ -320,12 +320,17 @@
     .snapshot-form-status.is-success { color: #456b4b; }
 
     .snapshot-qr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .snapshot-qr-grid.is-single { grid-template-columns: minmax(0, 236px); justify-content: center; }
     .snapshot-qr-card {
       padding: 13px 10px;
       border: 1px solid #e6dcc4;
       border-radius: 12px;
       background: #fffdf6;
       text-align: center;
+    }
+    .snapshot-qr-grid.is-single .snapshot-qr-card {
+      padding: 16px 15px 14px;
+      box-shadow: 0 13px 28px rgba(62, 46, 20, .12);
     }
     .snapshot-qr-card img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 7px; }
     .snapshot-qr-role { margin-top: 9px; color: #b23f38; font: 8px var(--font-jetbrains), monospace; letter-spacing: .16em; text-transform: uppercase; }
@@ -921,20 +926,30 @@
     giftButton?.addEventListener('click', (event) => {
       event.preventDefault();
       event.stopImmediatePropagation();
+      const giftRecipient = side === 'nha-trai'
+        ? {
+            title: 'Mừng cưới chú rể',
+            image: '/media/wedding/groom-qr.png',
+            alt: 'Mã QR mừng cưới chú rể Văn Tuyển',
+            role: 'Chú rể',
+            name: 'Văn Tuyển'
+          }
+        : {
+            title: 'Mừng cưới cô dâu',
+            image: '/media/wedding/bride-qr.png',
+            alt: 'Mã QR mừng cưới cô dâu Hoàng Hoài',
+            role: 'Cô dâu',
+            name: 'Hoàng Hoài'
+          };
       openDialog({
         kicker: 'Quỹ trăng mật',
-        title: 'Mừng cưới cô dâu & chú rể',
+        title: giftRecipient.title,
         content: `
-          <div class="snapshot-qr-grid">
+          <div class="snapshot-qr-grid is-single">
             <div class="snapshot-qr-card">
-              <img src="/media/wedding/groom-qr.png" alt="Mã QR mừng cưới chú rể Văn Tuyển">
-              <div class="snapshot-qr-role">Chú rể</div>
-              <div class="snapshot-qr-name">Văn Tuyển</div>
-            </div>
-            <div class="snapshot-qr-card">
-              <img src="/media/wedding/bride-qr.png" alt="Mã QR mừng cưới cô dâu Hoàng Hoài">
-              <div class="snapshot-qr-role">Cô dâu</div>
-              <div class="snapshot-qr-name">Hoàng Hoài</div>
+              <img src="${giftRecipient.image}" alt="${giftRecipient.alt}">
+              <div class="snapshot-qr-role">${giftRecipient.role}</div>
+              <div class="snapshot-qr-name">${giftRecipient.name}</div>
             </div>
           </div>
           <p class="snapshot-dialog-note">Sự hiện diện của bạn là món quà quý giá nhất đối với chúng tôi. Xin trân trọng cảm ơn tình cảm của bạn.</p>`
